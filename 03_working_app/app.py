@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent
 PARENT = ROOT.parent
 DATA_DIR = PARENT / "02_my_model_artifacts" / "data"
 MODEL_DIR = PARENT / "02_my_model_artifacts"
+DEMO_DATA_DIR = PARENT / "demo_data"
 
 GREEN = "#2D9B70"
 YELLOW = "#E7AD35"
@@ -120,10 +121,13 @@ st.markdown(
 @st.cache_data(show_spinner="Loading restaurant data…")
 def load_priority_list():
     """Load the precomputed restaurant inspection priority list."""
-    path = DATA_DIR / "restaurant_inspection_priority_list.csv"
+    demo_path = DEMO_DATA_DIR / "restaurant_inspection_priority_list_sample.csv"
+    full_path = DATA_DIR / "restaurant_inspection_priority_list.csv"
+    path = demo_path if demo_path.exists() else full_path
     if not path.exists():
         return pd.DataFrame()
     df = pd.read_csv(path, low_memory=False)
+    st.session_state["using_demo_sample"] = path == demo_path
     # Parse dates
     if "latest_inspection_date" in df.columns:
         df["latest_inspection_date"] = pd.to_datetime(
@@ -338,6 +342,8 @@ if df_priority.empty:
     st.sidebar.error("Priority list not found.")
 else:
     st.sidebar.success(f"{len(df_priority):,} restaurants loaded")
+    if st.session_state.get("using_demo_sample", False):
+        st.sidebar.warning("Demo mode: a small sample spanning the ranked list is loaded. Citywide totals and distributions are not representative.")
     st.sidebar.caption(f"Active model: **{selected_model}**")
 
 st.sidebar.divider()
