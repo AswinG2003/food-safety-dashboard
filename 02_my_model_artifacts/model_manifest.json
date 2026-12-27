@@ -1,7 +1,5 @@
 {
   "task": "Predict failure (1) at the next inspection; 0 means pass",
-  "source_file": "C:\\Users\\HP\\Desktop\\food_inspection_new\\restaurant_feature_engineered_fixed.csv",
-  "encoded_feature_directory": "C:\\Users\\HP\\Desktop\\food_inspection_new\\model_building\\step05_output",
   "feature_count": 56,
   "fit_rows": 80597,
   "calibration_rows": 20119,
@@ -14,5 +12,9 @@
   "priority_file": "restaurant_inspection_priority_list.csv",
   "probability_note": "Platt/sigmoid calibration fit on a chronology-held-out calibration period. Estimates can drift and are not guarantees.",
   "priority_tiers_note": "Tiers are percentile-based operational ranking buckets, not regulatory classifications.",
-  "test_set_selection_note": "Champion selected on inner calibration-period PR-AUC, not outer test performance."
+  "test_set_selection_note": "Champion selected on inner calibration-period PR-AUC, not outer test performance.",
+  "data_source": "City of Chicago Data Portal — Food Inspections dataset (dataset identifier: 4ijn-s7e5)",
+  "data_source_url": "https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5",
+  "artifact_note": "The encoded training feature directory and complete preprocessing/training pipeline are not included in this dashboard repository. The app consumes precomputed prediction outputs.",
+  "dashboard_models_note": "The dashboard selector uses standalone Random Forest and XGBoost probabilities. The headline test PR-AUC and top-5% lift in README refer to the separately evaluated XGBoost + text blend (80/20)."
 }
